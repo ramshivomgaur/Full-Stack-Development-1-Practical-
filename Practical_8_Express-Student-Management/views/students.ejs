@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/students">Students</a>
+        <a href="/add-student">Add Student</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <h1>Student List</h1>
+
+        <% students.forEach(student => { %>
+            <div class="student">
+                <h3><%= student.name %></h3>
+                <p>Course: <%= student.course %></p>
+                <p>ID: <%= student.id %></p>
+            </div>
+        <% }) %>
+
+        <a class="btn" href="/add-student">Add New Student</a>
+    </div>
+</body>
+</html>

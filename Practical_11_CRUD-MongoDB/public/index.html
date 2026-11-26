@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a2a">
+    <title>Product Studio | Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="/" aria-label="Product Studio home">
+                <span class="brand-mark">p.</span>
+                <span>product<span class="brand-light">studio</span></span>
+            </a>
+            <div class="workspace-label">WORKSPACE</div>
+            <nav aria-label="Main navigation">
+                <a class="nav-link active" href="#inventory"><span class="nav-icon">▦</span> Inventory</a>
+                <a class="nav-link" href="#product-form"><span class="nav-icon">＋</span> Add product</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-note"><span class="online-dot"></span><span>MongoDB<br><strong>Connected via API</strong></span></div>
+                <div class="avatar">PS</div>
+                <div class="profile"><strong>Product Studio</strong><span>Administrator</span></div>
+                <span class="more">···</span>
+            </div>
+        </aside>
+
+        <main class="main-content" id="inventory">
+            <header class="topbar">
+                <div class="breadcrumbs">Workspace <span>/</span> <strong>Inventory</strong></div>
+                <div class="topbar-right"><span class="status-pill"><i></i> Live inventory</span><span class="top-avatar">PS</span></div>
+            </header>
+
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> CATALOG MANAGEMENT</div>
+                    <h1>Your products,<br><em>beautifully organized.</em></h1>
+                    <p class="subtitle">A clear view of everything in your store.</p>
+                </div>
+                <a class="primary-button heading-button" href="#product-form"><span>＋</span> Add a product</a>
+            </section>
+
+            <section class="stats-grid" aria-label="Inventory summary">
+                <article class="stat-card"><div class="stat-top"><span class="stat-label">TOTAL PRODUCTS</span><span class="stat-icon lilac">▦</span></div><strong id="totalCount">—</strong><span class="stat-foot">Items in your catalog</span></article>
+                <article class="stat-card"><div class="stat-top"><span class="stat-label">AVERAGE RATING</span><span class="stat-icon amber">✳</span></div><strong id="averageRating">—</strong><span class="stat-foot">Across all products</span></article>
+                <article class="stat-card"><div class="stat-top"><span class="stat-label">CATALOG VALUE</span><span class="stat-icon mint">↗</span></div><strong id="catalogValue">—</strong><span class="stat-foot">Combined listed prices</span></article>
+            </section>
+
+            <section class="inventory-section">
+                <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</div><h2>Product inventory <span id="resultCount" class="count-badge">0</span></h2></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"><kbd>⌘ K</kbd></label></div>
+                <div class="table-card">
+                    <div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>PRICE</th><th>RATING</th><th>ADDED</th><th><span class="sr-only">ACTIONS</span></th></tr></thead><tbody id="productRows"><tr><td colspan="5" class="loading-cell"><span class="spinner"></span> Loading your inventory...</td></tr></tbody></table></div>
+                    <div class="table-footer"><span id="tableSummary">Showing 0 products</span><button id="refreshButton" class="refresh-button" type="button">↻ <span>Refresh</span></button></div>
+                </div>
+            </section>
+            <footer class="footer"><span>PRODUCT STUDIO <span class="footer-dot">·</span> BUILT FOR BETTER ORGANIZATION</span><span>YOUR CATALOG, AT A GLANCE <span class="sparkle">✳</span></span></footer>
+        </main>
+    </div>
+
+    <dialog id="productDialog" class="product-dialog">
+        <form id="productForm" class="dialog-form">
+            <div class="dialog-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRODUCT DETAILS</div><h2 id="dialogTitle">Add a product</h2></div><button id="closeDialog" class="icon-button" type="button" aria-label="Close">×</button></div>
+            <p class="dialog-intro">Add the details below to keep your catalog up to date.</p>
+            <label class="field-label" for="name">Product name</label><input id="name" name="name" type="text" maxlength="100" placeholder="e.g. Everyday Ceramic Mug" required>
+            <div class="field-row"><div><label class="field-label" for="price">Price <span>(INR)</span></label><div class="input-prefix"><span>₹</span><input id="price" name="price" type="number" min="0" step="0.01" placeholder="0.00" required></div></div><div><label class="field-label" for="rating">Rating <span>(out of 5)</span></label><input id="rating" name="rating" type="number" min="0" max="5" step="0.1" placeholder="4.5" required></div></div>
+            <p id="formMessage" class="form-message" role="status"></p>
+            <div class="dialog-actions"><button id="cancelDialog" class="secondary-button" type="button">Cancel</button><button id="submitButton" class="primary-button" type="submit">Save product <span>↗</span></button></div>
+        </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/script.js"></script>
+</body>
+</html>

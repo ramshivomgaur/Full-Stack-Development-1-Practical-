@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management - CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Product Management System</h1>
+        <p class="subtitle">Express.js REST API - CRUD Operations</p>
+
+        <div class="form-box">
+            <h2 id="formTitle">Add New Product</h2>
+
+            <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Product Name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="price"
+                    placeholder="Product Price"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <textarea
+                    id="description"
+                    placeholder="Product Description"
+                    required
+                ></textarea>
+
+                <button type="submit" id="submitBtn">
+                    Add Product
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelBtn"
+                    class="cancel"
+                    hidden
+                    onclick="resetForm()"
+                >
+                    Cancel
+                </button>
+            </form>
+        </div>
+
+        <h2>All Products</h2>
+
+        <div id="productList" class="product-list">
+            Loading products...
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
