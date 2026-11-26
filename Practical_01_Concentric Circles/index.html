@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concentric Circles</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f3f4f6;
+      font-family: Arial, sans-serif;
+    }
+
+    .circles {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
+
+    .circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+    }
+
+    .circle--middle {
+      width: 40px;
+      height: 40px;
+      background: #f97316;
+    }
+
+    .circle--inner {
+      width: 20px;
+      height: 20px;
+      background: #22c55e;
+    }
+  </style>
+</head>
+<body>
+  <main class="circles" aria-label="Three concentric circles: blue radius 30 pixels, orange radius 20 pixels, and green radius 10 pixels">
+    <div class="circle circle--middle">
+      <div class="circle circle--inner"></div>
+    </div>
+  </main>
+</body>
+</html>
